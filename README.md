@@ -1,26 +1,26 @@
-SE 4220 Final Project: Cloud Infrastructure Deployment
-Author
+# SE 4220 Final Project: Cloud Infrastructure Deployment
+## Author
 Lexi Pachonphai
 
-Project Objective
+## Project Objective
 This project demonstrates Infrastructure-as-Code (IaC) proficiency by automating the deployment of a full-stack Gallery application on Google Cloud Platform (GCP) using Terraform. The infrastructure dynamically provisions compute, network, and database resources while strictly adhering to DevOps best practices.
 
-Architecture Overview
+## Architecture Overview
 The cloud infrastructure consists of the following automated components:
 
-VPC Network & Subnet: A custom VPC paired with a custom subnet (10.0.0.0/16) to isolate backend resources.
+* **VPC Network & Subnet: A custom VPC paired with a custom subnet (10.0.0.0/16) to isolate backend resources.
 
-Compute Engine: An e2-standard-2 virtual machine that utilizes a startup script to automatically install Node.js, clone the Gallery application repository, inject dynamic environment variables, and configure systemd for automatic restart on boot.
+* **Compute Engine: An e2-standard-2 virtual machine that utilizes a startup script to automatically install Node.js, clone the Gallery application repository, inject dynamic environment variables, and configure systemd for automatic restart on boot.
 
-Cloud SQL Database: A secure, 2nd-gen MySQL instance (db-n1-standard-1) configured exclusively with a Private IP to completely prevent unauthorized public internet exposure.
+* **Cloud SQL Database: A secure, 2nd-gen MySQL instance (db-n1-standard-1) configured exclusively with a Private IP to completely prevent unauthorized public internet exposure.
 
-Cloud Storage Bucket: A publicly readable GCP storage bucket used to seamlessly store and retrieve user-uploaded images.
+* **Cloud Storage Bucket: A publicly readable GCP storage bucket used to seamlessly store and retrieve user-uploaded images.
 
-Security & IAM: A dedicated Service Account enforcing least-privilege access (roles/cloudsql.client and roles/storage.objectAdmin), alongside strict firewall rules allowing only HTTP, HTTPS, and SSH traffic.
+* **Security & IAM: A dedicated Service Account enforcing least-privilege access (roles/cloudsql.client and roles/storage.objectAdmin), alongside strict firewall rules allowing only HTTP, HTTPS, and SSH traffic.
 
-Remote State Management: Terraform state files are securely managed and versioned using a Google Cloud Storage (GCS) backend.
+* **Remote State Management: Terraform state files are securely managed and versioned using a Google Cloud Storage (GCS) backend.
 
-File Structure & Configuration
+## File Structure & Configuration
 main.tf: Contains the core infrastructure resources including the VPC, Subnet, VM, Cloud SQL instance, Storage Bucket, IAM bindings, and the automated Bash startup script.
 
 variables.tf: Parameterized variables for the project ID, region, and zones to ensure codebase modularity.
