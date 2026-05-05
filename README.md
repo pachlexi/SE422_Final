@@ -20,6 +20,22 @@ The cloud infrastructure consists of the following automated components:
 
 * **Remote State Management:** Terraform state files are securely managed and versioned using a Google Cloud Storage (GCS) backend.
 
+## Architecture Diagram
+
+```
+[Public Internet]
+│
+▼
+[Firewall Rules] (Allows TCP 22, 80, 443)
+│
+▼
+[Compute Engine VM] (Node.js App Server)
+│
+├─── API / Uploads ───► [Cloud Storage Bucket] (Public Viewer Access)
+│
+└─── Private VPC Peering ───► [Cloud SQL MySQL] (Private IP Only)
+```
+
 ## File Structure & Configuration
 * **main.tf:** Contains the core infrastructure resources including the VPC, Subnet, VM, Cloud SQL instance, Storage Bucket, IAM bindings, and the automated Bash startup script.
 
@@ -31,13 +47,16 @@ The cloud infrastructure consists of the following automated components:
 
 ## Deployment Instructions
 **1. Prerequisites**
+
 An active Google Cloud project with billing enabled.
 
 Google Cloud CLI (gcloud) installed and authenticated via: gcloud auth application-default login
 
 Terraform installed locally.
 
+
 **2. Provisioning the Infrastructure**
+
 Navigate to the directory containing the .tf files and run the following commands:
 
 ```
@@ -47,7 +66,9 @@ terraform apply
 
 Note: The Cloud SQL database instance will take approximately 10 minutes to fully provision.
 
+
 **3. Database Initialization**
+
 Because the application connects to a freshly built, highly secure Cloud SQL instance via a private IP, the MySQL database tables must be initialized before registering the first user:
 
 SSH into the deployed VM: gcloud compute ssh gallery-app-server --zone=us-central1-b
@@ -58,10 +79,14 @@ Execute the CREATE TABLE SQL statements for the users and photos schemas.
 
 Type exit to close the database connection.
 
+
 **4. Accessing the Application**
+
 Once the terraform apply command finishes, it will print an application_public_url to the console. Click this IP address link to access the live Gallery application, register an account, and upload photos to the cloud.
 
+
 **5. Infrastructure Teardown**
+
 To avoid incurring unnecessary cloud costs, completely destroy all managed infrastructure by running:
 
 ```
